@@ -16,6 +16,7 @@
     /home/keive/nix-configuration/hardware-configuration.nix
     #./hardware-configuration.nix
     ./conf-base.nix
+    ./lib/vulkan.nix
   ];
 
   boot.kernelModules = [
