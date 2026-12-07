@@ -16,6 +16,11 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -48,6 +53,7 @@
             modules = [
               ./conf-pc.nix
               inputs.home-manager.nixosModules.default
+              inputs.sops-nix.nixosModules.sops
               # inputs.spicetify-nix.nixosModules.spicetify
             ];
           };
@@ -57,6 +63,7 @@
             modules = [
               ./conf-laptop.nix
               inputs.home-manager.nixosModules.default
+              inputs.sops-nix.nixosModules.sops
               # inputs.spicetify-nix.nixosModules.spicetify
             ];
           };

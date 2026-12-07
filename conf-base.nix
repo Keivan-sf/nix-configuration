@@ -268,6 +268,7 @@
     gnupg
     pinentry-tty
     age
+    sops
     wineWow64Packages.stableFull
     winetricks
     lutris

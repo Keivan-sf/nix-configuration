@@ -17,6 +17,8 @@
     #./hardware-configuration.nix
     ./conf-base.nix
     ./lib/vulkan.nix
+    ./lib/sops.nix
+    ./lib/ssh.nix
   ];
 
   boot.kernelModules = [
@@ -83,17 +85,5 @@
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
   hardware.graphics.enable = true;
-
-  services.openssh = {
-    enable = true;
-    ports = [ 22 ];
-    settings = {
-      PasswordAuthentication = true;
-      AllowUsers = null;
-      UseDns = true;
-      X11Forwarding = false;
-      PermitRootLogin = "prohibit-password"; # "yes", "without-password", "prohibit-password", "forced-commands-only", "no"
-    };
-  };
 
 }
