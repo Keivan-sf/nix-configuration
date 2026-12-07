@@ -87,4 +87,7 @@ if is_lsp_available and is_cmp_available then
 	require("lspconfig").gdscript.setup({
 		capabilities = capabilities,
 	})
+	require("lspconfig").slangd.setup({
+		capabilities = capabilities,
+	})
 end
