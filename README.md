@@ -10,26 +10,7 @@ The image is at `result-iso/iso/nixos-offline-x86_64.iso`. Write it as a disk im
 
 ## Install
 
-1. Boot the USB in x86-64 UEFI mode with Secure Boot disabled.
-2. On the destination disk, prepare a GPT layout with a FAT32 EFI System Partition of at least 1 GiB and an ext4 root partition. Allow at least 64 GiB for root with this package set. Create the filesystems with the labels below. Formatting a partition erases its contents. Replace the example device paths with the partitions you intend to format and check them with `lsblk -f` first.
-
-   ```sh
-   sudo mkfs.fat -F 32 -n NIXOS_EFI /dev/REPLACE_WITH_EFI_PARTITION
-   sudo mkfs.ext4 -L NIXOS_ROOT /dev/REPLACE_WITH_ROOT_PARTITION
-   ```
-
-3. Mount the destination filesystems and run the offline installer. Set the password for `keive` when prompted.
-
-   ```sh
-   sudo mount /dev/disk/by-label/NIXOS_ROOT /mnt
-   sudo mkdir -p /mnt/boot
-   sudo mount -o umask=0077 /dev/disk/by-label/NIXOS_EFI /mnt/boot
-   sudo install-offline
-   ```
-
-4. Reboot and remove the USB. If the firmware asks for a boot file, select `EFI/BOOT/BOOTX64.EFI` on the installed disk. Log in as `keive` and select i3 or Xfce.
-
-Use the two filesystem labels only once among attached disks. The installed system uses them to find its partitions at boot. The generic initrd includes common storage drivers. Linux detects the hardware during startup, and the desktop uses stock modesetting and Mesa. Legacy BIOS, Secure Boot, disk encryption and other root filesystems require a different installed profile.
+Follow the [step-by-step offline installation guide](docs/install-iso.md) to prepare the USB, identify and partition the destination disk, and boot the installed system.
 
 ## Rebuild on the installed machine
 
