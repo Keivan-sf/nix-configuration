@@ -6,12 +6,12 @@
 }:
 
 let
-  hiddify = import ./packages/hiddify/hiddify.nix { inherit (pkgs) ; };
+  hiddify = import ./packages/hiddify/hiddify.nix { inherit pkgs; };
   webwp = pkgs.callPackage ./packages/webwp/webkitwp.nix { pkgs = pkgs; };
   godot-nvim = pkgs.callPackage ./packages/godot-nvim/default.nix { inherit pkgs25; };
   puzzletemp = pkgs.callPackage ./packages/puzzletemp/default.nix { };
   local-cmd-runner = pkgs.callPackage ./packages/local-cmd-runner/default.nix { };
-  zira-code = pkgs.callPackage ./fonts/zira-code/zira-code.nix { inherit (pkgs) ; };
+  zira-code = pkgs.callPackage ./fonts/zira-code/zira-code.nix { };
 in
 {
   environment.systemPackages = [

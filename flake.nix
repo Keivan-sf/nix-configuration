@@ -47,7 +47,7 @@
             #secrets = import /etc/secrets.nix;
           };
         in
-        {
+        rec {
           pc = nixpkgs.lib.nixosSystem {
             specialArgs = specialArgs;
             modules = [
@@ -68,6 +68,20 @@
             ];
           };
 
+          portable = nixpkgs.lib.nixosSystem {
+            inherit specialArgs;
+            modules = [
+              ./conf-portable.nix
+              inputs.home-manager.nixosModules.default
+            ];
+          };
+
+          iso = nixpkgs.lib.nixosSystem {
+            specialArgs = {
+              installedSystem = portable.config.system.build.toplevel;
+            };
+            modules = [ ./conf-iso.nix ];
+          };
         };
     };
 }
