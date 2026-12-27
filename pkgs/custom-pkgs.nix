@@ -2,6 +2,7 @@
   config,
   pkgs,
   pkgs25, # , spicePkgs
+  heavybuildpkgs,
   ...
 }:
 
@@ -10,7 +11,8 @@ let
   webwp = pkgs.callPackage ./packages/webwp/webkitwp.nix { pkgs = pkgs; };
   godot-nvim = pkgs.callPackage ./packages/godot-nvim/default.nix { inherit pkgs25; };
   puzzletemp = pkgs.callPackage ./packages/puzzletemp/default.nix { };
-  local-cmd-runner = pkgs.callPackage ./packages/local-cmd-runner/default.nix { };
+  # This dependency cache uses fetcher version 3 from Nixpkgs 26.05.
+  local-cmd-runner = heavybuildpkgs.callPackage ./packages/local-cmd-runner/default.nix { };
   zira-code = pkgs.callPackage ./fonts/zira-code/zira-code.nix { };
 in
 {

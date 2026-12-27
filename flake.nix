@@ -2,8 +2,9 @@
   description = "Nixos config flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     heavybuildpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs2605.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs25.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs2505.url = "github:NixOS/nixpkgs/nixos-25.05";
     nixpkgs24.url = "github:NixOS/nixpkgs/nixos-24.11";
@@ -35,6 +36,7 @@
               inherit system;
               config.allowUnfree = true;
             };
+            pkgs2605 = inputs.nixpkgs2605.legacyPackages.${system};
             pkgs25 = inputs.nixpkgs25.legacyPackages.${system};
             pkgs2505 = inputs.nixpkgs2505.legacyPackages.${system};
             pkgs24 = inputs.nixpkgs24.legacyPackages.${system};

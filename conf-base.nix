@@ -9,6 +9,7 @@
   pkgs25,
   pkgs24,
   pkgs23,
+  heavybuildpkgs,
   ...
 }:
 
@@ -167,7 +168,7 @@
   # fonts
   fonts.packages = with pkgs; [
     nerd-fonts.fira-code
-    vazir-fonts
+    vazirmatn
     corefonts
   ];
 
@@ -194,7 +195,6 @@
     mpv
     gnome-disk-utility
     gnome-sound-recorder
-    spotify
     xfce4-pulseaudio-plugin
     pkgs24.gscreenshot
     xclip
@@ -293,7 +293,6 @@
     zip
     fastfetch
     alsa-utils
-    electron
     kdePackages.kcharselect
     docker-compose
     pkgs25.wireshark
@@ -311,7 +310,7 @@
     unstable.yt-dlp
     p7zip
     # pkgs25.musescore
-    musescore
+    heavybuildpkgs.musescore
     inetutils
     dig
     xray
@@ -368,7 +367,6 @@
     mlocate
     steghide
     gcc-arm-embedded
-    amnezia-vpn
     picocom
     guitarix
     kdePackages.kdenlive
@@ -381,7 +379,7 @@
     playwright
     bubblewrap
     opus-tools
-    android-tools
+    heavybuildpkgs.android-tools
     jellyfin-mpv-shim
     jellyfin-desktop
     gocryptfs
@@ -389,6 +387,9 @@
     certbot
     pymol
     cherry-studio
+    pycharm
+    qdiskinfo 
+    kdePackages.filelight
   ];
 
   programs.gamemode.enable = true;
